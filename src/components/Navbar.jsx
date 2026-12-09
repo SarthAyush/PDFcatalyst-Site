@@ -1,133 +1,120 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import BranchedMenu from "./BranchedMenu";
 import { Icon } from "./Icons";
-import { APP_VERSION, GITHUB_REPO_URL } from "../constants";
+import { GITHUB_REPO_URL } from "../constants";
+
+const sections = [
+  {
+    label: "Product",
+    children: [
+      { label: "Features", value: "features" },
+      { label: "Interactive workbench", value: "workbench" },
+    ],
+  },
+  {
+    label: "Learn more",
+    children: [
+      { label: "Benchmarks", value: "benchmarks" },
+      { label: "Compare", value: "compare" },
+      { label: "FAQ", value: "faq" },
+    ],
+  },
+  { label: "Download for Windows", value: "download" },
+];
 
 export function Navbar({ theme, toggleTheme, onOpenCommandPalette }) {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const disclosure = useRef(null);
+  const trigger = useRef(null);
+  const panel = useRef(null);
 
-  const navLinks = [
-    { label: "Features", href: "#features" },
-    { label: "Workbench", href: "#workbench" },
-    { label: "Benchmarks", href: "#benchmarks" },
-    { label: "Compare", href: "#compare" },
-    { label: "FAQ", href: "#faq" },
-  ];
+  useEffect(() => {
+    if (!open) return;
+    panel.current?.querySelector("button")?.focus();
+
+    function dismiss(event) {
+      if (!disclosure.current?.contains(event.target)) setOpen(false);
+    }
+
+    document.addEventListener("pointerdown", dismiss);
+    return () => document.removeEventListener("pointerdown", dismiss);
+  }, [open]);
+
+  function goToSection(id) {
+    setOpen(false);
+    const section = document.getElementById(id);
+    if (!section) return;
+    window.location.hash = id;
+    section.scrollIntoView({ block: "start" });
+    section.setAttribute("tabindex", "-1");
+    section.focus({ preventScroll: true });
+  }
 
   return (
-    <header className="sticky top-0 left-0 right-0 z-50 h-16 w-full bg-white dark:bg-[#090a0f] border-b border-slate-200 dark:border-white/10 shadow-sm transition-colors duration-250">
-      <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between">
-        {/* Brand */}
-        <a href="#" className="flex items-center gap-2.5 sm:gap-3 group select-none">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500/20 to-emerald-500/20 border border-cyan-500/40 flex items-center justify-center relative overflow-hidden group-hover:border-cyan-400 transition-colors">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse" />
-            <div className="absolute inset-0 bg-cyan-400/10 opacity-0 group-hover:opacity-100 transition-opacity" />
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="font-semibold tracking-tight text-slate-900 dark:text-white text-base">
-              PDFCatalyst
-            </span>
-            <span className="linear-badge text-[10px] py-0.5 px-2">
-              {APP_VERSION}
-            </span>
-          </div>
+    <header className="site-header">
+      <div className="site-header-inner">
+        <a href="#" className="site-brand" aria-label="PDFCatalyst home">
+          <img src="/pdfix-logo.png" width="28" height="28" alt="" />
+          <span>PDFCatalyst</span>
         </a>
 
-        {/* Desktop Nav Links */}
-        <nav className="hidden md:flex items-center gap-1">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="px-3 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 rounded-lg transition-all"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
-
-        {/* Action Controls */}
-        <div className="flex items-center gap-1.5 sm:gap-2.5">
-          {/* Quick Search / Command Palette Button */}
-          <button
-            onClick={onOpenCommandPalette}
-            type="button"
-            className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-white/20 transition-all text-xs"
-            title="Search commands (⌘K or Ctrl+K)"
-          >
-            <Icon name="search" size={14} />
-            <span className="hidden sm:inline text-[11px] font-mono">
-              Search
-            </span>
-            <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono rounded bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-slate-300">
-              ⌘K
-            </kbd>
+        <div className="site-header-actions">
+          <button type="button" className="site-header-icon" onClick={onOpenCommandPalette} aria-label="Search commands" title="Search commands">
+            <Icon name="search" size={17} />
           </button>
-
-          {/* GitHub link */}
-          <a
-            href={GITHUB_REPO_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-2 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-colors"
-            title="View on GitHub"
-          >
-            <Icon name="github" size={16} />
+          <a href={GITHUB_REPO_URL} target="_blank" rel="noopener noreferrer" className="site-header-icon site-header-github" aria-label="View app source on GitHub">
+            <Icon name="github" size={17} />
           </a>
-
-          {/* Theme Toggle Button */}
-          <button
-            onClick={toggleTheme}
-            type="button"
-            className="p-2 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-colors"
-            title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-            aria-label="Toggle theme"
-          >
-            <Icon name={theme === "dark" ? "sun" : "moon"} size={16} />
+          <button type="button" className="site-header-icon" onClick={toggleTheme} aria-label="Toggle theme" title="Toggle theme">
+            <Icon name={theme === "dark" ? "sun" : "moon"} size={17} />
           </button>
-
-          {/* Desktop Download Button */}
-          <a
-            href="#download"
-            className="btn-primary text-xs py-2 px-3.5 hidden sm:inline-flex"
-          >
-            <Icon name="download" size={13} />
+          <a href="#download" className="btn-primary site-header-download">
+            <Icon name="download" size={14} />
             <span>Download</span>
           </a>
-
-          {/* Mobile menu toggle */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5"
-            aria-label="Toggle Navigation Menu"
+          <div
+            ref={disclosure}
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "Escape" && open) {
+                event.stopPropagation();
+                setOpen(false);
+                trigger.current?.focus();
+              }
+            }}
           >
-            <Icon name={mobileMenuOpen ? "x" : "layers"} size={18} />
-          </button>
+            <button
+              ref={trigger}
+              type="button"
+              className="site-menu-toggle"
+              aria-label="Site menu"
+              aria-expanded={open}
+              aria-controls={open ? "site-menu" : undefined}
+              onClick={() => setOpen((value) => !value)}
+            >
+              <Icon name={open ? "x" : "layers"} size={17} />
+              <span>Menu</span>
+            </button>
+            {open && (
+              <div ref={panel} id="site-menu" className="site-menu-panel">
+                <BranchedMenu
+                  items={sections}
+                  defaultOpen={[0, 1]}
+                  defaultActive="overview"
+                  width={320}
+                  rowHeight={44}
+                  color="var(--text-primary)"
+                  accentColor="var(--site-accent)"
+                  lineColor="var(--border-subtle)"
+                  onSelect={goToSection}
+                />
+              </div>
+            )}
+          </div>
         </div>
       </div>
-
-      {/* Mobile Drawer Menu */}
-      {mobileMenuOpen && (
-        <div className="md:hidden bg-white dark:bg-[#090a0f] border-b border-slate-200 dark:border-white/10 px-4 py-3 flex flex-col gap-2 shadow-xl animate-in slide-in-from-top-2 duration-200">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 rounded-lg transition-colors"
-            >
-              {link.label}
-            </a>
-          ))}
-          <a
-            href="#download"
-            onClick={() => setMobileMenuOpen(false)}
-            className="btn-primary text-xs py-3 mt-1 justify-center w-full"
-          >
-            <Icon name="download" size={14} />
-            <span>Download for Windows (19.8 MB)</span>
-          </a>
-        </div>
-      )}
     </header>
   );
 }

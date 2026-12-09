@@ -1,14 +1,10 @@
 import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
-import FlowingMenu from "./FlowingMenu";
+import LineSidebar from "./LineSidebar";
 
 const InfiniteMenu = lazy(() => import("./InfiniteMenu"));
 
-const shortcuts = [
-  { text: "PDF tools", link: "#features", marquee: "Explore the PDF tools", image: "/media/document_audit.jpg" },
-  { text: "Try the demo", link: "#workbench", marquee: "Try the interactive workbench", image: "/media/blueprint_cad.jpg" },
-  { text: "Performance", link: "#benchmarks", marquee: "See performance figures", image: "/media/silicon_hardware.jpg" },
-  { text: "Download", link: "#download", marquee: "Get PDFCatalyst for Windows", image: "/media/terminal_code.jpg" },
-];
+const shortcutLabels = ["PDF tools", "Try the demo", "Performance", "Download"];
+const shortcutLinks = ["#features", "#workbench", "#benchmarks", "#download"];
 
 const previews = [
   { image: "/media/document_audit.jpg", link: "#workbench", title: "Redaction", description: "Remove sensitive text." },
@@ -51,21 +47,18 @@ export function ProductExplorer({ theme }) {
       <h2 id="explore-title">Explore PDFCatalyst</h2>
       <div className="product-explorer-layout">
         <div className="product-explorer-menu">
-          <FlowingMenu
-            items={shortcuts}
-            ariaLabel="Explore PDFCatalyst"
-            align="left"
-            showArrow
-            intro={false}
-            speed={36}
-            stretch={0.35}
-            bandInset={5}
-            bandRadius={10}
-            textColor="var(--text-primary)"
-            bgColor="var(--bg-surface)"
-            borderColor="var(--border-subtle)"
-            marqueeBgColor="#99f6e4"
-            marqueeTextColor="#082f35"
+          <LineSidebar
+            items={shortcutLabels}
+            hrefs={shortcutLinks}
+            ariaLabel="Explore sections"
+            showIndex={false}
+            markerLength={28}
+            markerGap={14}
+            itemGap={10}
+            maxShift={8}
+            textColor="var(--text-secondary)"
+            accentColor="var(--site-accent)"
+            markerColor="var(--site-accent-line)"
           />
         </div>
         <div ref={galleryRef} className="product-explorer-gallery">
@@ -80,7 +73,7 @@ export function ProductExplorer({ theme }) {
                 grayscale={false}
                 dim={0.24}
                 theme={theme}
-                accentColor="#99f6e4"
+                accentColor={theme === "light" ? "#5635be" : "#c3b3ff"}
                 onUnavailable={() => setUnavailable(true)}
               />
             </Suspense>

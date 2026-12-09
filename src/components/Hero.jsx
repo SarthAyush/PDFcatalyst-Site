@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import DecayCard from "./DecayCard";
 import FadeContent from "./FadeContent/FadeContent";
-import NeonGlyphs from "./NeonGlyphs";
+import LightTunnel from "./LightTunnel";
+import TechText from "./TechText";
 import { Icon } from "./Icons";
 import {
   APP_VERSION,
@@ -9,8 +10,6 @@ import {
   DOWNLOAD_PORTABLE,
   WINGET_COMMAND,
 } from "../constants";
-
-const HERO_GLYPHS = ["#99f6e4", "#67e8f9", "#60a5fa"];
 
 export function Hero({ onTriggerDownload, theme }) {
   const [copiedWinget, setCopiedWinget] = useState(false);
@@ -30,20 +29,21 @@ export function Hero({ onTriggerDownload, theme }) {
 
   return (
     <section className="product-hero relative pt-10 sm:pt-16 pb-14 sm:pb-20 overflow-hidden">
-      <div className="product-hero-glyphs" aria-hidden="true">
-        <NeonGlyphs
-          colors={HERO_GLYPHS}
-          characters="PDF0123456789+×"
-          cellSize={22}
-          depth={5}
-          density={0.14}
-          speed={0.08}
-          flicker={0.12}
-          opacity={0.48}
+      <div className="product-hero-tunnel" aria-hidden="true">
+        <LightTunnel
+          cableColor="#a99bff"
+          pulseColor="#e2dbff"
+          tunnelColor="#6746ec"
+          tunnelOpacity={0.28}
+          cableCount={44}
+          pulseDensity={0.36}
+          speed={0.07}
+          opacity={0.8}
           dpr={1}
           intro={false}
           mouseInteraction={false}
-          burstOnClick={false}
+          clickSurge={false}
+          centerX={0.27}
           lightMode={theme === "light"}
         />
       </div>
@@ -58,11 +58,23 @@ export function Hero({ onTriggerDownload, theme }) {
               </span>
             </div>
 
-            {/* Responsive Headline (Clear dark slate in light mode, pure white in dark mode) */}
-            <h1 className="product-hero-title">
-              Your PDF workbench.
-              <span>Entirely offline.</span>
+            <h1 className="product-wordmark" aria-label="PDFCatalyst">
+              <TechText
+                text="PDFCatalyst"
+                fontFamily="Plus Jakarta Sans, Inter, sans-serif"
+                fontSize={110}
+                fontWeight={800}
+                letterSpacing={0}
+                align="left"
+                intro="none"
+                sweep={false}
+                draggable={false}
+                clickKick={false}
+                accentColor={theme === "light" ? "#5d41c5" : "#b9aaff"}
+                specks={6}
+              />
             </h1>
+            <p className="product-hero-title">The offline PDF workbench.</p>
 
             {/* Punchy Essential Subtitle */}
             <p className="max-w-lg text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-6 sm:mb-8 leading-relaxed">
