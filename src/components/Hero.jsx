@@ -1,13 +1,18 @@
 import React, { useState } from "react";
+import DecayCard from "./DecayCard";
 import FadeContent from "./FadeContent/FadeContent";
+import NeonGlyphs from "./NeonGlyphs";
 import { Icon } from "./Icons";
 import {
+  APP_VERSION,
   DOWNLOAD_INSTALLER,
   DOWNLOAD_PORTABLE,
   WINGET_COMMAND,
 } from "../constants";
 
-export function Hero({ onTriggerDownload }) {
+const HERO_GLYPHS = ["#99f6e4", "#67e8f9", "#60a5fa"];
+
+export function Hero({ onTriggerDownload, theme }) {
   const [copiedWinget, setCopiedWinget] = useState(false);
 
   const copyWinget = () => {
@@ -24,81 +29,102 @@ export function Hero({ onTriggerDownload }) {
   ];
 
   return (
-    <section className="relative pt-8 sm:pt-14 pb-14 sm:pb-20 overflow-hidden">
-      {/* Ambient background glows */}
-      <div
-        className="ambient-glow w-[350px] sm:w-[500px] h-[250px] sm:h-[300px] bg-cyan-500/15 top-4 left-1/2 -translate-x-1/2"
-        aria-hidden="true"
-      />
-      <div
-        className="ambient-glow w-[300px] sm:w-[400px] h-[200px] sm:h-[250px] bg-emerald-500/10 top-16 left-1/4"
-        aria-hidden="true"
-      />
+    <section className="product-hero relative pt-10 sm:pt-16 pb-14 sm:pb-20 overflow-hidden">
+      <div className="product-hero-glyphs" aria-hidden="true">
+        <NeonGlyphs
+          colors={HERO_GLYPHS}
+          characters="PDF0123456789+×"
+          cellSize={22}
+          depth={5}
+          density={0.14}
+          speed={0.08}
+          flicker={0.12}
+          opacity={0.48}
+          dpr={1}
+          intro={false}
+          mouseInteraction={false}
+          burstOnClick={false}
+          lightMode={theme === "light"}
+        />
+      </div>
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 relative z-10 text-center">
-        {/* Release / Tech Badge */}
-        <div className="inline-flex items-center gap-2 mb-3 sm:mb-4">
-          <span className="linear-badge">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse" />
-            PURE RUST WORKBENCH • V1.0.2 AIR-GAPPED
-          </span>
-        </div>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+        <div className="product-hero-intro">
+          <div className="min-w-0">
+            <div className="inline-flex items-center gap-2 mb-3 sm:mb-4">
+              <span className="linear-badge">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse" />
+                NATIVE WINDOWS APP · {APP_VERSION}
+              </span>
+            </div>
 
-        {/* Responsive Headline (Clear dark slate in light mode, pure white in dark mode) */}
-        <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.12] mb-3 sm:mb-4">
-          <span className="text-slate-900 dark:text-white">
-            The Native Desktop{" "}
-          </span>
-          <span className="block shimmer-headline mt-1">
-            PDF Workbench
-          </span>
-        </h1>
+            {/* Responsive Headline (Clear dark slate in light mode, pure white in dark mode) */}
+            <h1 className="product-hero-title">
+              Your PDF workbench.
+              <span>Entirely offline.</span>
+            </h1>
 
-        {/* Punchy Essential Subtitle */}
-        <p className="max-w-xl mx-auto text-xs sm:text-base text-slate-600 dark:text-slate-400 mb-6 sm:mb-8 leading-relaxed font-normal px-2">
-          Permanent byte-level redaction, on-device OCR, and CAD blueprint calibration.
-          Zero cloud latency, zero tracking, 100% free forever.
-        </p>
+            {/* Punchy Essential Subtitle */}
+            <p className="max-w-lg text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-6 sm:mb-8 leading-relaxed">
+              Permanently redact sensitive text, run OCR on scanned documents, and measure CAD blueprints. Everything runs locally on Windows.
+            </p>
 
-        {/* Primary Download CTAs */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 mb-4 max-w-md sm:max-w-none mx-auto">
-          <a
-            href={DOWNLOAD_INSTALLER}
-            onClick={() => onTriggerDownload?.("installer")}
-            className="btn-primary text-xs sm:text-sm py-3 sm:py-2.5 px-5 shadow-cyan-500/20 shadow-xl w-full sm:w-auto"
-          >
-            <Icon name="download" size={16} />
-            <span>Download for Windows (x64)</span>
-            <span className="text-[11px] font-mono opacity-80 ml-1 py-0.5 px-1.5 bg-black/20 rounded">
-              19.8 MB
-            </span>
-          </a>
+            {/* Primary Download CTAs */}
+            <div className="flex flex-wrap items-center gap-3 mb-4">
+              <a
+                href={DOWNLOAD_INSTALLER}
+                onClick={() => onTriggerDownload?.("installer")}
+                className="btn-primary text-xs sm:text-sm py-3 sm:py-2.5 px-5 shadow-cyan-500/20 shadow-xl"
+              >
+                <Icon name="download" size={16} />
+                <span>Download for Windows (x64)</span>
+                <span className="text-[11px] font-mono opacity-80 ml-1 py-0.5 px-1.5 bg-black/20 rounded">
+                  19.8 MB
+                </span>
+              </a>
 
-          <a
-            href={DOWNLOAD_PORTABLE}
-            onClick={() => onTriggerDownload?.("portable")}
-            className="btn-secondary text-xs sm:text-sm py-3 sm:py-2.5 px-4 w-full sm:w-auto"
-          >
-            <Icon name="zap" size={15} />
-            <span>Portable .exe</span>
-            <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 ml-1">
-              18.2 MB
-            </span>
-          </a>
-        </div>
+              <a
+                href={DOWNLOAD_PORTABLE}
+                onClick={() => onTriggerDownload?.("portable")}
+                className="btn-secondary text-xs sm:text-sm py-3 sm:py-2.5 px-4"
+              >
+                <Icon name="zap" size={15} />
+                <span>Portable .exe</span>
+                <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 ml-1">
+                  18.2 MB
+                </span>
+              </a>
+            </div>
 
-        {/* Terminal Winget Copy Pill */}
-        <div className="inline-flex items-center gap-2 p-1.5 pl-3 pr-2 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-300 dark:border-white/10 text-[11px] sm:text-xs font-mono text-slate-800 dark:text-slate-300 mb-8 sm:mb-12 max-w-full overflow-x-auto scrollbar-none shadow-sm">
-          <span className="text-emerald-600 dark:text-emerald-400 font-bold select-none">$</span>
-          <span className="truncate">{WINGET_COMMAND}</span>
-          <button
-            onClick={copyWinget}
-            className="p-1 sm:p-1.5 rounded-lg bg-slate-200 dark:bg-white/10 hover:bg-slate-300 dark:hover:bg-white/20 text-slate-700 dark:text-slate-300 transition-colors flex items-center gap-1 shrink-0"
-            title="Copy command to clipboard"
-          >
-            <Icon name={copiedWinget ? "check" : "copy"} size={12} />
-            <span className="text-[10px]">{copiedWinget ? "Copied" : "Copy"}</span>
-          </button>
+            {/* Terminal Winget Copy Pill */}
+            <div className="inline-flex items-center gap-2 p-1.5 pl-3 pr-2 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-300 dark:border-white/10 text-[11px] sm:text-xs font-mono text-slate-800 dark:text-slate-300 max-w-full overflow-x-auto scrollbar-none shadow-sm">
+              <span className="text-emerald-600 dark:text-emerald-400 font-bold select-none">$</span>
+              <span className="truncate">{WINGET_COMMAND}</span>
+              <button
+                onClick={copyWinget}
+                className="p-1 sm:p-1.5 rounded-lg bg-slate-200 dark:bg-white/10 hover:bg-slate-300 dark:hover:bg-white/20 text-slate-700 dark:text-slate-300 transition-colors flex items-center gap-1 shrink-0"
+                title="Copy command to clipboard"
+              >
+                <Icon name={copiedWinget ? "check" : "copy"} size={12} />
+                <span className="text-[10px]">{copiedWinget ? "Copied" : "Copy"}</span>
+              </button>
+            </div>
+          </div>
+          <div className="product-hero-art hidden md:block" aria-hidden="true">
+            <DecayCard
+              image="/media/blueprint_cad.jpg"
+              width="100%"
+              height="auto"
+              intensity={0.45}
+              hoverDecay={0.28}
+              idle={0}
+              travel={12}
+              tilt={3}
+              scope="card"
+              radius={22}
+              className="aspect-[4/5]"
+            />
+          </div>
         </div>
 
         {/* Desktop App Window Showcase */}

@@ -5,6 +5,7 @@ import "./styles.css";
 import { useScrollReveal } from "./hooks/useScrollReveal";
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
+import { ProductExplorer } from "./components/ProductExplorer";
 import { BentoFeatures } from "./components/BentoFeatures";
 import { InteractiveStudio } from "./components/InteractiveStudio";
 import { Benchmarks } from "./components/Benchmarks";
@@ -62,7 +63,8 @@ function App() {
 
       {/* Main Content Area */}
       <main>
-        <Hero onTriggerDownload={handleTriggerDownload} />
+        <Hero onTriggerDownload={handleTriggerDownload} theme={theme} />
+        <ProductExplorer theme={theme} />
         <BentoFeatures />
         <InteractiveStudio />
         <Benchmarks />
