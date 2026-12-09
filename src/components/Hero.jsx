@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import FadeContent from "./FadeContent/FadeContent";
 import { Icon } from "./Icons";
 import {
   DOWNLOAD_INSTALLER,
@@ -100,8 +101,12 @@ export function Hero({ onTriggerDownload }) {
           </button>
         </div>
 
-        {/* Desktop App Window Showcase with subtle floating motion */}
-        <div className="float-window relative mx-auto rounded-2xl p-1 bg-gradient-to-b from-slate-300 dark:from-white/15 via-slate-200 dark:via-white/5 to-transparent border border-slate-300 dark:border-white/15 shadow-2xl mb-8 sm:mb-12">
+        {/* Desktop App Window Showcase */}
+        <FadeContent
+          duration={0.45}
+          threshold={0.05}
+          className="relative mx-auto rounded-2xl p-1 bg-gradient-to-b from-slate-300 dark:from-white/15 via-slate-200 dark:via-white/5 to-transparent border border-slate-300 dark:border-white/15 shadow-2xl mb-8 sm:mb-12"
+        >
           {/* Window Header */}
           <div className="flex items-center justify-between px-3 sm:px-4 py-2 bg-slate-100 dark:bg-[#10141f] rounded-t-xl border-b border-slate-200 dark:border-white/10">
             <div className="flex items-center gap-1.5 sm:gap-2">
@@ -131,7 +136,7 @@ export function Hero({ onTriggerDownload }) {
             {/* Bottom overlay shimmer */}
             <div className="absolute inset-x-0 bottom-0 h-10 sm:h-14 bg-gradient-to-t from-slate-950/80 dark:from-[#090a0f] to-transparent pointer-events-none" />
           </div>
-        </div>
+        </FadeContent>
 
         {/* 4 Essential High-Signal Specs Grid as Trust Strip */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 text-left">

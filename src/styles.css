@@ -310,20 +310,6 @@ html:not(.dark) .btn-secondary:hover {
   opacity: 1;
 }
 
-/* Floating Window Subtle Motion */
-.float-window {
-  animation: floatWindow 8s ease-in-out infinite;
-}
-
-@keyframes floatWindow {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-4px);
-  }
-}
-
 /* Hide Scrollbar for Horizontal Scrollable Menus */
 .scrollbar-none {
   -ms-overflow-style: none;
